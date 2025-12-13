@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"container/heap"
 	"encoding/gob"
 	"fmt"
 	"maps"
@@ -15,7 +16,7 @@ const (
 func main() {
 
 	fmt.Println("START READING FILE")
-	path := "odyssey.txt"
+	path := "hello.txt"
 	stats, err := os.Stat(path)
 
 	if err != nil {
@@ -61,12 +62,36 @@ func main() {
 
 	fmt.Println("TODO BIENNNN :) iguales bien")
 
-}
+
+	// we have our heap
+	h := newHeap()
+	fmt.Println("pysh test")
+	for character, frequency := range mapita {
+		heap.Push(h,
+			&node{
+				freq:  frequency,
+				value: character,
+				left:  nil,
+				right: nil,
+			})
+	}
 
 
 
-func encodeAlgorithm(){
+	root:= createTree(h)
+
+	codeMap:= make(map[byte]string)
+	traverseTRee(root, "", codeMap)
+
+
+	fmt.Println("CODE MAP: ", codeMap)
+
+
+
 	
+// RESULT EXPECTED
+// 00100001, 01100000
+
 }
 
 func encode(mapa map[byte]int) []byte {
